@@ -33,8 +33,8 @@ const skillCategories = [
     icon: Database,
     color: "text-orange-400",
     bgColor: "bg-orange-400/10",
-    core: ["PostgreSQL", "Prisma", "Docker", "Git", "CI/CD"],
-    learning: ["Redis", "AWS"],
+    core: ["PostgreSQL", "Prisma", "Docker", "Git"],
+    learning: ["Tests unitaires", "CI/CD","Redis", "AWS"],
   },
   {
     id: "mobile",
@@ -42,7 +42,7 @@ const skillCategories = [
     icon: Smartphone,
     color: "text-purple-400",
     bgColor: "bg-purple-400/10",
-    core: ["Flutter", "Tests unitaires"],
+    core: ["Flutter"],
     learning: ["Figma"],
     // , "React Native"
   },
@@ -67,7 +67,7 @@ export function SkillsSection() {
               Ma <span className="text-accent">Stack</span> Technique
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Les technologies que j'utilise au quotidien pour construire des applications web robustes et performantes.
+              Les technologies avec lesquelles je conçois des applications web robustes et performantes. 
             </p>
           </div>
 
