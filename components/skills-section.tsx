@@ -33,7 +33,7 @@ const skillCategories = [
     icon: Database,
     color: "text-orange-400",
     bgColor: "bg-orange-400/10",
-    core: ["PostgreSQL", "Prisma", "Docker", "Git"],
+    core: ["PostgreSQL", "Prisma", "Docker", "Git/Github"],
     learning: ["Tests unitaires", "CI/CD","Redis", "AWS"],
   },
   {
