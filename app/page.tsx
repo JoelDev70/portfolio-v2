@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import { Hero } from "@/components/hero";
 import { ServicesSection } from "@/components/services-section";
 import { ProjectsSection } from "@/components/projects-section";
