@@ -495,11 +495,11 @@ export default function AdminPage() {
                     fData.append("file", file);
                     const res = await fetch("/api/upload", { method: "POST", body: fData });
                     const d = await res.json();
-                    if (d.url) {
+                  if (d.url) {
                       const inputUrl = document.createElement("input");
                       inputUrl.type = "hidden";
-                      inputUrl.name = "avatar";
-                      inputUrl.value = d.url;
+                      inputUrl.name = "coverImage";
+                      inputUrl.value = d.url; // 
                       e.target.form?.appendChild(inputUrl);
                       alert("Image uploadée !");
                     }
