@@ -51,7 +51,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
               tags={project.techStack || []}
               link={`/projects/${project.slug}`}
               coverImage={project.coverImage || undefined}
-              category={project.category || undefined}
+              // category={project.category || undefined}
               // result={project.results || undefined}
             />
           </motion.div>
