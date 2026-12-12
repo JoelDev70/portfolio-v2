@@ -52,7 +52,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
               link={`/projects/${project.slug}`}
               coverImage={project.coverImage || undefined}
               category={project.category || undefined}
-              result={project.results || undefined}
+              // result={project.results || undefined}
             />
           </motion.div>
         ))}
