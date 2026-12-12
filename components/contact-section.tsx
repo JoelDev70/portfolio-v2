@@ -67,10 +67,10 @@ export function ContactSection() {
 
               {/* 3. Barre latérale des réseaux sociaux */}
               <div className="w-12 ml-4 bg-accent/10 rounded-lg flex flex-col items-center justify-center gap-6 py-4">
-                <a href="https://linkedin.com/in/joel-vutsumbwa" target="_blank" rel="noreferrer" className="text-accent hover:text-accent/80 transition-colors">
+                <a href="https://www.linkedin.com/in/joel-mumbere-770067369/" target="_blank" rel="noreferrer" className="text-accent hover:text-accent/80 transition-colors">
                   <FaLinkedin className="h-5 w-5" />
                 </a>
-                <a href="https://instagram.com/" target="_blank" rel="noreferrer" className="text-accent hover:text-accent/80 transition-colors">
+                <a href="https://www.instagram.com/devup_joel/" target="_blank" rel="noreferrer" className="text-accent hover:text-accent/80 transition-colors">
                   <FaInstagram className="h-5 w-5" />
                 </a>
                 <div className="w-px h-8 bg-accent/20" />
