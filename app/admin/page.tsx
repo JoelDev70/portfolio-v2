@@ -17,9 +17,13 @@ export default function AdminPage() {
   const [editingItem, setEditingItem] = useState<any>(null);
   const [editingType, setEditingType] = useState<"project" | "post" | "testimonial" | null>(null);
 
+  // Nouveaux états pour les images (au lieu des champs cachés)
+  const [coverImageUrl, setCoverImageUrl] = useState<string>("");
+  const [postCoverImageUrl, setPostCoverImageUrl] = useState<string>("");
+  const [avatarUrl, setAvatarUrl] = useState<string>("");
+
   const [activeTab, setActiveTab] = useState<"project" | "post" | "messages" | "testimonial" | "comments">("project");
 
-  // On charge les données dès que le composant est monté
   useEffect(() => {
     fetchData();
   }, []);
@@ -68,12 +72,21 @@ export default function AdminPage() {
   const handleEdit = (item: any, type: "project" | "post" | "testimonial") => {
     setEditingItem(item);
     setEditingType(type);
+    
+    // On charge l'URL existante dans le bon état
+    if (type === "project") setCoverImageUrl(item.coverImage || "");
+    if (type === "post") setPostCoverImageUrl(item.coverImage || "");
+    if (type === "testimonial") setAvatarUrl(item.avatar || "");
+    
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const cancelEdit = () => {
     setEditingItem(null);
     setEditingType(null);
+    setCoverImageUrl("");
+    setPostCoverImageUrl("");
+    setAvatarUrl("");
   };
 
   return (
@@ -95,7 +108,7 @@ export default function AdminPage() {
         </div>
       </div>
 
-      {/* Onglets (scrollables sur mobile) */}
+      {/* Onglets */}
       <div className="flex gap-4 mb-8 border-b border-border overflow-x-auto pb-2 scrollbar-hide">
         {["project", "post", "testimonial", "comments", "messages"].map((tab) => (
           <button
@@ -144,6 +157,7 @@ export default function AdminPage() {
                 liveUrl: formData.get("liveUrl"), 
                 repoUrl: formData.get("repoUrl"),
                 category: formData.get("category"),
+                coverImage: coverImageUrl, // <-- On utilise l'état
                 published: true,
               };
 
@@ -232,11 +246,7 @@ export default function AdminPage() {
                         const res = await fetch("/api/upload", { method: "POST", body: formData });
                         const data = await res.json();
                         if (data.url) {
-                          const inputUrl = document.createElement("input");
-                          inputUrl.type = "hidden";
-                          inputUrl.name = "coverImage";
-                          inputUrl.value = data.url;
-                          e.target.form?.appendChild(inputUrl);
+                          setCoverImageUrl(data.url); // <-- On met à jour l'état
                           alert("Image uploadée !");
                         }
                       } catch (err) {
@@ -245,6 +255,9 @@ export default function AdminPage() {
                     }}
                     className="w-full p-2 bg-background border border-border rounded-md"
                   />
+                  {coverImageUrl && (
+                    <p className="text-xs text-accent mt-1 truncate">Image chargée : {coverImageUrl}</p>
+                  )}
                 </div>
               </div>
 
@@ -301,7 +314,7 @@ export default function AdminPage() {
                 excerpt: formData.get("excerpt"),
                 content: formData.get("content"),
                 tags: formData.get("tags")?.toString().split(',').map(s => s.trim()),
-                coverImage: formData.get("coverImage"),
+                coverImage: postCoverImageUrl, // <-- On utilise l'état
                 published: true,
               };
 
@@ -360,11 +373,7 @@ export default function AdminPage() {
                       const res = await fetch("/api/upload", { method: "POST", body: formData });
                       const data = await res.json();
                       if (data.url) {
-                        const inputUrl = document.createElement("input");
-                        inputUrl.type = "hidden";
-                        inputUrl.name = "coverImage";
-                        inputUrl.value = data.url;
-                        e.target.form?.appendChild(inputUrl);
+                        setPostCoverImageUrl(data.url); // <-- On met à jour l'état
                         alert("Image uploadée !");
                       }
                     } catch (err) {
@@ -373,6 +382,9 @@ export default function AdminPage() {
                   }}
                   className="w-full p-2 bg-background border border-border rounded-md"
                 />
+                {postCoverImageUrl && (
+                  <p className="text-xs text-accent mt-1 truncate">Image chargée : {postCoverImageUrl}</p>
+                )}
               </div>
 
               <button type="submit" className="w-full py-2 bg-accent text-accent-foreground rounded-md hover:bg-accent/90">
@@ -428,7 +440,7 @@ export default function AdminPage() {
                   role: formData.get("role"),
                   company: formData.get("company"),
                   content: formData.get("content"),
-                  avatar: formData.get("avatar") || null,
+                  avatar: avatarUrl, // <-- On utilise l'état
                   rating: formData.get("rating"), 
                 };
 
@@ -495,17 +507,16 @@ export default function AdminPage() {
                     fData.append("file", file);
                     const res = await fetch("/api/upload", { method: "POST", body: fData });
                     const d = await res.json();
-                  if (d.url) {
-                      const inputUrl = document.createElement("input");
-                      inputUrl.type = "hidden";
-                      inputUrl.name = "coverImage";
-                      inputUrl.value = d.url; // 
-                      e.target.form?.appendChild(inputUrl);
+                    if (d.url) {
+                      setAvatarUrl(d.url); // <-- On met à jour l'état
                       alert("Image uploadée !");
                     }
                   }}
                   className="w-full p-2 bg-background border border-border rounded-md"
                 />
+                {avatarUrl && (
+                  <p className="text-xs text-accent mt-1 truncate">Image chargée : {avatarUrl}</p>
+                )}
               </div>
               <button type="submit" className="w-full py-2 bg-accent text-accent-foreground rounded-md hover:bg-accent/90">
                 {editingType === "testimonial" ? "Enregistrer les modifications" : "Publier le témoignage"}
@@ -551,3 +562,5 @@ export default function AdminPage() {
     </div>
   );
 }
+
+

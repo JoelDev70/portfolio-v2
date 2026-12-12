@@ -6,7 +6,7 @@ import { Eye, EyeOff, Trash2, CornerDownRight, MessageSquare } from "lucide-reac
 interface Comment {
   id: string;
   author: string;
-  email: string; // <-- Ajouté pour l'avatar
+  email: string; 
   content: string;
   approved: boolean;
   createdAt: string;
