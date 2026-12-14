@@ -19,7 +19,7 @@ const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space
 
 export const metadata: Metadata = {
   title: {
-    default: "Joel Vutsumbwa | Développeur Fullstack Freelance",
+    default: "Joel Vutsumbwa | Développeur Fullstack Junior-Freelance",
     template: "%s | Joel Vutsumbwa"
   },
   description: "Je conçois des applications web modernes, sécurisées et performantes. Spécialisé en Next.js, Django et Docker. Découvrez mes projets et services.",
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "fr_FR",
-    url: "https://devup-joel.com", // Remplacer par ton futur domaine
+    url: "https://joelvutsumbwa.com",
     siteName: "Joel Vutsumbwa",
-    title: "Joel Vutsumbwa | Développeur Fullstack Freelance",
+    title: "Joel Vutsumbwa | Développeur Fullstack Junior-Freelance",
     description: "Applications web modernes, sécurisées et performantes.",
     images: [
       {
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Joel Vutsumbwa | Développeur Fullstack",
+    title: "Joel Vutsumbwa | Développeur Fullstack Junior",
     description: "Applications web modernes, sécurisées et performantes.",
     images: ["/uploads/avatar.JPG"],
   },
