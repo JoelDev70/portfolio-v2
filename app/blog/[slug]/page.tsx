@@ -101,16 +101,18 @@ export default async function BlogPostPage({
         </div>
 
         {/* Rendu Markdown avec une typographie soignée */}
-        <div className="prose prose-lg max-w-none dark:prose-invert 
-          prose-headings:text-foreground prose-headings:font-bold prose-headings:mt-12 prose-headings:mb-6
-          prose-p:text-muted-foreground prose-p:leading-relaxed prose-p:mb-6
-          prose-a:text-accent prose-a:no-underline hover:prose-a:underline
-          prose-code:text-accent prose-code:bg-muted/50 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md
-          prose-pre:bg-muted/30 prose-pre:border prose-pre:border-border prose-pre:rounded-xl
-          prose-img:rounded-2xl prose-img:border prose-img:border-border
-          prose-blockquote:border-l-4 prose-blockquote:border-accent prose-blockquote:bg-muted/10 prose-blockquote:py-1 prose-blockquote:px-6 prose-blockquote:rounded-r-lg">
-          <ReactMarkdown>{post.content}</ReactMarkdown>
-        </div>
+            <div className="prose prose-lg max-w-none dark:prose-invert 
+        prose-headings:text-foreground prose-headings:font-bold prose-headings:mt-12 prose-headings:mb-6
+        prose-p:text-muted-foreground prose-p:leading-relaxed prose-p:mb-6
+        prose-li:text-muted-foreground prose-li:leading-relaxed
+        prose-strong:text-foreground prose-strong:font-bold
+        prose-a:text-accent prose-a:no-underline hover:prose-a:underline
+        prose-code:text-accent prose-code:bg-muted/50 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md
+        prose-pre:bg-muted/30 prose-pre:border prose-pre:border-border prose-pre:rounded-xl
+        prose-img:rounded-2xl prose-img:border prose-img:border-border
+        prose-blockquote:border-l-4 prose-blockquote:border-accent prose-blockquote:bg-muted/10 prose-blockquote:py-1 prose-blockquote:px-6 prose-blockquote:rounded-r-lg">
+        <ReactMarkdown>{post.content}</ReactMarkdown>
+      </div>
 
         {/* 3. Section Auteur */}
         <div className="mt-16 p-6 md:p-8 bg-muted/10 border border-border rounded-3xl flex flex-col md:flex-row items-center gap-6">
