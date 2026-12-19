@@ -310,14 +310,16 @@ export default function AdminPage() {
               const postData = {
                 id: editingType === "post" ? editingItem?.id : undefined,
                 title: formData.get("title"),
-                slug: formData.get("title")
-                  ?.toString()
-                  .toLowerCase()
-                  .normalize("NFD") // Décompose les accents
-                  .replace(/[\u0300-\u036f]/g, "") // Supprime les accents
-                  .replace(/[^a-z0-9\s-]/g, "") // Supprime tout sauf lettres, chiffres, espaces, tirets
-                  .replace(/\s+/g, '-'), // Remplace les espaces par des tirets
-                excerpt: formData.get("excerpt"),
+               slug: formData.get("title")
+                ?.toString()
+                .toLowerCase()
+                .normalize("NFD") // Décompose les accents
+                .replace(/[\u0300-\u036f]/g, "") // Supprime les accents
+                .replace(/[^a-z0-9\s-]/g, "") // Supprime tout sauf lettres, chiffres, espaces, tirets
+                .replace(/\s+/g, '-') // Remplace les espaces par des tirets
+                .replace(/-+/g, '-') // Fusionne les tirets multiples
+                .replace(/^-|-$/g, ""), // Supprime les tirets au début et à la fin, // Remplace les espaces par des tirets
+                              excerpt: formData.get("excerpt"),
                 content: formData.get("content"),
                 tags: formData.get("tags")?.toString().split(',').map(s => s.trim()),
                 coverImage: postCoverImageUrl, // <-- On utilise l'état
