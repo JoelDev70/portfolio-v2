@@ -37,7 +37,7 @@ export default async function BlogPostPage({
   }
 
   // On utilise une URL de base (à remplacer par ton domaine final)
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://joel-vutsumbwa.com";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://joelvutsumbwa.com";
   const articleUrl = `${baseUrl}/blog/${post.slug}`;
 
   return (
