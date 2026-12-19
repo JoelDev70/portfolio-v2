@@ -51,7 +51,7 @@ export default async function BlogPage({
             src="/uploads/blog-hero.jpg"
             alt="Blog DevUp"
             fill
-            className="object-cover transform rotate-x-12 scale-110 opacity-40"
+            className="object-cover transform rotate-x-12 scale-110 opacity-100"
             priority
           />
         </div>
