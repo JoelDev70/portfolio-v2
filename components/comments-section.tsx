@@ -19,10 +19,8 @@ export function CommentsSection({ postId }: { postId: string }) {
   const [replyingTo, setReplyingTo] = useState<string | null>(null);
   
   const [userInfo, setUserInfo] = useState({ name: "", email: "" });
-
- 
   const getAvatarUrl = (email: string) => {
-  return `https://api.dicebear.com/7.x/initials/svg?seed=${email}&backgroundColor=06b6d4&textColor=ffffff`;
+    return `https://api.dicebear.com/7.x/avataaars/svg?seed=${email}&backgroundColor=0e7490`;
 };
 
   useEffect(() => {
@@ -111,11 +109,11 @@ export function CommentsSection({ postId }: { postId: string }) {
               
               {/* En-tête du commentaire avec Avatar */}
               <div className="flex items-start gap-4 mb-2">
-                <img 
-                  src={getAvatarUrl(comment.email || comment.author)} 
-                  alt={comment.author} 
-                  className="w-10 h-10 rounded-full border border-border shrink-0"
-                />
+              <img 
+                src={getAvatarUrl(comment.email || comment.author)} 
+                alt={comment.author} 
+                className="w-10 h-10 rounded-full border border-accent/30 shrink-0"
+              />
                 <div className="flex-1">
                   <div className="flex justify-between items-center mb-1">
                     <p className="font-bold">{comment.author}</p>
@@ -164,11 +162,11 @@ export function CommentsSection({ postId }: { postId: string }) {
                 <div className="mt-4 pl-6 border-l-2 border-accent/20 space-y-4">
                   {comment.replies.map(reply => (
                     <div key={reply.id} className="flex items-start gap-3 p-4 bg-background/50 rounded-lg">
-                      <img 
-                        src={getAvatarUrl(reply.email || reply.author)} 
-                        alt={reply.author} 
-                        className="w-8 h-8 rounded-full border border-border shrink-0"
-                      />
+                    <img 
+                      src={getAvatarUrl(reply.email || reply.author)} 
+                      alt={reply.author} 
+                      className="w-7 h-7 rounded-full border border-accent/30 shrink-0"
+                    />
                       <div className="flex-1">
                         <div className="flex justify-between items-center mb-1">
                           <p className="font-bold text-sm">{reply.author}</p>
