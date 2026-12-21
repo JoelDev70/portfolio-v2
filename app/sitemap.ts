@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next'
 import { prisma } from '@/lib/prisma'
  
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://devup-joel.com' // Remplace par ton futur domaine
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joelvutsumbwa.com' 
 
   // Récupérer les articles et projets publiés
   const posts = await prisma.post.findMany({ where: { published: true }, select: { slug: true, updatedAt: true } })

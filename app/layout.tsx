@@ -59,7 +59,6 @@ export default function RootLayout({
     <html lang="fr" suppressHydrationWarning>
       {/* <body className={inter.className}> */}
       <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased`}>
-
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
