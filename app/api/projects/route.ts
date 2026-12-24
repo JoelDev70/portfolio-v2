@@ -59,6 +59,7 @@ export async function PUT(request: Request) {
       where: { id: body.id },
       data: {
         title: body.title,
+        slug: body.slug, 
         description: body.description,
         context: body.context,
         problem: body.problem,

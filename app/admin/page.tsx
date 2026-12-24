@@ -306,7 +306,7 @@ export default function AdminPage() {
               e.preventDefault();
               const form = e.target as HTMLFormElement;
               const formData = new FormData(form);
-              
+          
               const postData = {
                 id: editingType === "post" ? editingItem?.id : undefined,
                 title: formData.get("title"),
