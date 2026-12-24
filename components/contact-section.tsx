@@ -58,8 +58,8 @@ export function ContactSection() {
 
                   <div className="flex items-center gap-3">
                     <Mail className="h-5 w-5 text-accent shrink-0" />
-                    <a href="mailto:jmumbere70@gmail.com" className="hover:text-accent transition-colors">
-                      jmumbere70@gmail.com
+                    <a href="mailto:contact@joelvutsumbwa.com" className="hover:text-accent transition-colors">
+                      contact@joelvutsumbwa.com
                     </a>
                   </div>
                 </div>
