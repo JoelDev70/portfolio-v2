@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -8,24 +9,24 @@ import Link from "next/link";
 export function AIPopup() {
   const [isOpen, setIsOpen] = useState(false);
 
-  // On ouvre automatiquement le popup après 3 secondes sur la page (optionnel)
-  // ou on le laisse fermé et on l'ouvre via un bouton. Ici, on va le laisser fermé au départ.
+  // Fermer le popup avec la touche Échap
   useEffect(() => {
-    const timer = setTimeout(() => {
-      // setIsOpen(true); // Décommente pour l'ouvrir automatiquement
-    }, 3000);
-    return () => clearTimeout(timer);
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
   }, []);
 
   return (
     <>
-      {/* Le bouton flottant pour ouvrir le popup */}
+      {/* Le bouton flottant pour ouvrir le popup (décalé pour éviter le chevauchement avec "Retour en haut") */}
       <motion.button
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 2, type: "spring" }}
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-24 right-8 z-40 p-4 bg-purple-600 text-white rounded-full shadow-lg shadow-purple-500/30 hover:bg-purple-500 transition-all group"
+        className="fixed bottom-32 right-6 md:right-8 z-40 p-4 bg-purple-600 text-white rounded-full shadow-lg shadow-purple-500/30 hover:bg-purple-500 transition-all group"
         aria-label="Découvrir l'IA"
       >
         <Brain className="h-6 w-6 group-hover:scale-110 transition-transform" />
@@ -50,7 +51,7 @@ export function AIPopup() {
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 20 }}
-              onClick={(e) => e.stopPropagation()} // Empêche la fermeture au clic interne
+              onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-3xl bg-background border border-purple-500/30 rounded-3xl overflow-hidden shadow-2xl shadow-purple-500/20"
             >
               
@@ -79,7 +80,6 @@ export function AIPopup() {
                     }}
                   />
                 ))}
-                {/* Lueur centrale */}
                 <div className="absolute w-64 h-64 bg-purple-500/20 blur-[100px] rounded-full" />
               </div>
 
@@ -87,6 +87,7 @@ export function AIPopup() {
               <button 
                 onClick={() => setIsOpen(false)}
                 className="absolute top-4 right-4 z-20 p-2 bg-background/50 rounded-full hover:bg-muted transition-colors"
+                aria-label="Fermer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -104,7 +105,7 @@ export function AIPopup() {
                 </h2>
 
                 <p className="text-lg text-muted-foreground mb-8">
-                  Je ne me contente pas de coder des sites. J'intègre des modèles d'IA pour automatiser vos processus, analyser vos données et créer des expériences uniques.
+                  Au-delà du développement web, j'explore l'IA pour automatiser vos processus, analyser vos données et créer des expériences uniques.
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
@@ -126,7 +127,7 @@ export function AIPopup() {
                     onClick={() => setIsOpen(false)}
                     className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-purple-600 text-white font-bold rounded-lg hover:bg-purple-500 transition-colors"
                   >
-                    Discuter de mon projet IA
+                    Discutons IA
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
