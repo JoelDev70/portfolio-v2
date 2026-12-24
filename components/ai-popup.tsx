@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -9,7 +8,7 @@ import Link from "next/link";
 export function AIPopup() {
   const [isOpen, setIsOpen] = useState(false);
 
-  // Fermer le popup avec la touche Échap
+  // Fermer avec Échap
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsOpen(false);
@@ -18,9 +17,19 @@ export function AIPopup() {
     return () => window.removeEventListener("keydown", handleEsc);
   }, []);
 
+  // Bloquer le scroll du body quand le popup est ouvert
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => { document.body.style.overflow = ""; };
+  }, [isOpen]);
+
   return (
     <>
-      {/* Le bouton flottant pour ouvrir le popup (décalé pour éviter le chevauchement avec "Retour en haut") */}
+      {/* Bouton flottant */}
       <motion.button
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -36,7 +45,7 @@ export function AIPopup() {
         </span>
       </motion.button>
 
-      {/* La modale (Popup) */}
+      {/* Modale */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -46,16 +55,16 @@ export function AIPopup() {
             className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-md"
             onClick={() => setIsOpen(false)}
           >
-            {/* Le contenu du popup (avec effet tunnel) */}
+            {/* Contenu du popup avec scroll interne */}
             <motion.div
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl bg-background border border-purple-500/30 rounded-3xl overflow-hidden shadow-2xl shadow-purple-500/20"
+              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-background border border-purple-500/30 rounded-3xl shadow-2xl shadow-purple-500/20"
             >
               
-              {/* --- EFFET TUNNEL LUMINEUX --- */}
+              {/* Effet tunnel (caché sur mobile pour éviter le débordement) */}
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
                 {[...Array(6)].map((_, i) => (
                   <motion.div
@@ -83,32 +92,32 @@ export function AIPopup() {
                 <div className="absolute w-64 h-64 bg-purple-500/20 blur-[100px] rounded-full" />
               </div>
 
-              {/* Bouton fermer */}
+              {/* Bouton fermer (fixe en haut à droite) */}
               <button 
                 onClick={() => setIsOpen(false)}
-                className="absolute top-4 right-4 z-20 p-2 bg-background/50 rounded-full hover:bg-muted transition-colors"
+                className="absolute top-4 right-4 z-20 p-2 bg-background/80 backdrop-blur-sm rounded-full hover:bg-muted transition-colors"
                 aria-label="Fermer"
               >
                 <X className="h-5 w-5" />
               </button>
 
               {/* Contenu */}
-              <div className="relative z-10 p-8 md:p-12">
+              <div className="relative z-10 p-6 md:p-12">
                 
                 <div className="inline-flex items-center gap-2 px-3 py-1 mb-6 text-xs font-bold uppercase tracking-wider rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">
                   <Sparkles className="h-3 w-3" />
                   Innovation
                 </div>
 
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">
+                <h2 className="text-2xl md:text-5xl font-bold tracking-tight mb-6">
                   L'<span className="text-purple-400">Intelligence Artificielle</span> au service de vos projets.
                 </h2>
 
-                <p className="text-lg text-muted-foreground mb-8">
+                <p className="text-base md:text-lg text-muted-foreground mb-8">
                   Au-delà du développement web, j'explore l'IA pour automatiser vos processus, analyser vos données et créer des expériences uniques.
                 </p>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-8">
                   <div className="p-4 bg-muted/20 border border-border/50 rounded-xl">
                     <Brain className="h-6 w-6 text-purple-400 mb-3" />
                     <h3 className="font-bold mb-1">Intégration d'API</h3>
