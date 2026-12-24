@@ -91,7 +91,7 @@ export default function AboutPage() {
             <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 bg-muted/10 border border-border rounded-2xl hover:border-accent/30 transition-colors">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="font-bold text-lg">Développeur Freelance</h3>
-                <span className="text-sm text-accent font-medium">2025 - Aujourd'hui</span>
+                <span className="text-sm text-accent font-medium">2026 - Aujourd'hui</span>
               </div>
               <p className="text-muted-foreground text-sm">
                 Conception et développement d'applications web sur mesure pour des clients locaux et internationaux. 
@@ -117,7 +117,7 @@ export default function AboutPage() {
                 <span className="text-sm text-accent font-medium">2025 - 2026</span>
               </div>
               <p className="text-muted-foreground text-sm">
-                Développement d'une plateforme d'exportation complète. Mise en place d'une architecture sécurisée de 62 tests automatisés et d'un pipeline CI/CD. Réduction de 40% du temps de traitement des dossiers clients.
+                Développement d'une plateforme d'exportation complète. Mise en place d'une architecture sécurisée de 62 tests automatisés. Réduction de 40% du temps de traitement des dossiers clients.
               </p>
             </div>
           </motion.div>
